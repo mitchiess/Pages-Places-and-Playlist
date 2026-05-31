@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pages, Places & Playlists — Fun Zone</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .game-wrapper {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem 1.5rem 4rem;
+    }
+    #tries-count {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    #progress-bar {
+      width: 100%; height: 8px;
+      background: rgba(111,78,55,0.10);
+      border-radius: 4px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    #progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 4px;
+      transition: width 0.4s;
+      width: 0%;
+    }
+    .guess-history {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      min-height: 2rem;
+    }
+    .guess-badge {
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1.5px solid rgba(111,78,55,0.15);
+      color: var(--text-muted);
+    }
+    .guess-badge.low { border-color: #e8a000; color: #b05a00; background: #fff8e6; }
+    .guess-badge.high { border-color: #2e8b57; color: #1a5c2a; background: #e8f5ec; }
+    .guess-badge.win { border-color: var(--green); color: var(--green-dark); background: rgba(156,175,136,0.15); }
+    #play-again { display: none; margin-top: 1.2rem; }
+    .game-instructions {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+    }
+    .game-instructions p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Pages, Places & Playlists</span>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="playlists.html">Playlists</a></li>
+    <li><a href="places.html">Places</a></li>
+    <li><a href="pages.html">Pages</a></li>
+    <li><a href="funzone.html" class="active">Fun Zone</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Play &amp; Discover</p>
+  <h1>The Fun Zone
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/3134/3134812.png"
+      alt="Dice"
+      width="60"
+      height="60"
+      style="vertical-align:middle;margin-left:0.3rem;object-fit:contain;"
+    />
+  </h1>
+  <div class="divider"></div>
+  <p>Take a break and challenge yourself with this little guessing game!</p>
+</div>
+
+<div class="game-wrapper">
+  <div id="game-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/3134/3134812.png" alt="Dice" width="52" height="52" style="object-fit:contain;margin-bottom:0.75rem;" />
+    <h2>Number Guessing Game</h2>
+    <p>I'm thinking of a number between <strong>1</strong> and <strong>10</strong>. Can you guess it?</p>
+    <div class="game-instructions">
+      <p>🔼 Too High &nbsp;|&nbsp; 🔽 Too Low &nbsp;|&nbsp; 🎉 Correct!</p>
+    </div>
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+    <input type="number" id="guess-input" min="1" max="10" placeholder="Enter 1–10" />
+    <button class="btn" style="width:100%;" onclick="makeGuess()">Guess!</button>
+    <div id="tries-count"></div>
+    <div id="result"></div>
+    <div class="guess-history" id="guess-history"></div>
+    <button class="btn btn-outline" id="play-again" onclick="resetGame()">Play Again 🔄</button>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Pages, Places &amp; Playlists &nbsp;·&nbsp; Made with ♥ and curiosity
+</footer>
+
+<script>
+let secretNumber = Math.floor(Math.random() * 10) + 1;
+let tries = 0;
+let maxTries = 5;
+let gameOver = false;
+
+function makeGuess() {
+  if (gameOver) return;
+  const input = document.getElementById('guess-input');
+  const result = document.getElementById('result');
+  const triesEl = document.getElementById('tries-count');
+  const historyEl = document.getElementById('guess-history');
+  const progressFill = document.getElementById('progress-fill');
+  const playAgainBtn = document.getElementById('play-again');
+  const guess = parseInt(input.value);
+
+  if (isNaN(guess) || guess < 1 || guess > 10) {
+    result.className = '';
+    result.textContent = '⚠️ Please enter a valid number between 1 and 10.';
+    return;
+  }
+
+  tries++;
+  progressFill.style.width = (tries / maxTries * 100) + '%';
+  triesEl.textContent = `Attempts: ${tries} / ${maxTries}`;
+
+  const badge = document.createElement('span');
+  badge.textContent = guess;
+
+  if (guess < secretNumber) {
+    result.className = 'low';
+    result.textContent = '🔽 Too Low! Try a higher number.';
+    badge.className = 'guess-badge low';
+  } else if (guess > secretNumber) {
+    result.className = 'high';
+    result.textContent = '🔼 Too High! Try a lower number.';
+    badge.className = 'guess-badge high';
+  } else {
+    result.className = 'win';
+    result.textContent = `🎉 Congratulations! You guessed it in ${tries} ${tries === 1 ? 'try' : 'tries'}!`;
+    badge.className = 'guess-badge win';
+    gameOver = true;
+    playAgainBtn.style.display = 'inline-block';
+    progressFill.style.background = '#9CAF88';
+  }
+
+  historyEl.appendChild(badge);
+
+  if (tries >= maxTries && !gameOver) {
+    result.className = '';
+    result.textContent = `😔 Out of tries! The number was ${secretNumber}. Better luck next time!`;
+    gameOver = true;
+    playAgainBtn.style.display = 'inline-block';
+    progressFill.style.background = '#c97b5a';
+  }
+
+  input.value = '';
+  input.focus();
+}
+
+function resetGame() {
+  secretNumber = Math.floor(Math.random() * 10) + 1;
+  tries = 0; gameOver = false;
+  document.getElementById('result').textContent = '';
+  document.getElementById('result').className = '';
+  document.getElementById('tries-count').textContent = '';
+  document.getElementById('guess-history').innerHTML = '';
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('progress-fill').style.background = 'var(--green)';
+  document.getElementById('play-again').style.display = 'none';
+  document.getElementById('guess-input').value = '';
+  document.getElementById('guess-input').focus();
+}
+
+document.getElementById('guess-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') makeGuess();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pages, Places & Playlists — Pages</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #feedback-msg {
+      display: none;
+      background: rgba(156,175,136,0.2);
+      border: 1.5px solid var(--green);
+      border-radius: 10px;
+      padding: 1rem 1.4rem;
+      color: var(--green-dark);
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Pages, Places & Playlists</span>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="playlists.html">Playlists</a></li>
+    <li><a href="places.html">Places</a></li>
+    <li><a href="pages.html" class="active">Pages</a></li>
+    <li><a href="funzone.html">Fun Zone</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Stories &amp; Knowledge</p>
+  <h1>Book<br/><em>Recommendations</em></h1>
+  <div class="divider"></div>
+  <p>Reading helps improve knowledge, creativity, communication skills, and personal growth.</p>
+</div>
+
+<div class="section">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+
+    <div>
+      <h2 class="section-title">Recommended Books</h2>
+      <p class="section-sub">Five books that have made an impact on me.</p>
+      <div class="card">
+        <ol class="styled">
+          <li><strong>The Alchemist</strong> — Paulo Coelho</li>
+          <li><strong>Atomic Habits</strong> — James Clear</li>
+          <li><strong>Harry Potter Series</strong> — J.K. Rowling</li>
+          <li><strong>The Little Prince</strong> — Antoine de Saint-Exupéry</li>
+          <li><strong>Rich Dad Poor Dad</strong> — Robert Kiyosaki</li>
+        </ol>
+        <br/>
+        <a href="https://www.goodreads.com" target="_blank" class="btn btn-outline" style="font-size:0.8rem;">
+          Browse on Goodreads ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;padding:2.5rem;">
+      <!-- Goodreads logo + stacked books icon -->
+      <img src="https://cdn-icons-png.flaticon.com/512/2099/2099058.png" alt="Books" width="72" height="72" style="object-fit:contain;margin-bottom:1rem;" />
+      <h3 style="font-family:'Playfair Display',serif;color:var(--brown);font-size:1.2rem;margin-bottom:0.75rem;">Why I Love Reading</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.75;">Reading is my favourite way to grow. Every book offers a new perspective, a new world, and new wisdom to carry into everyday life.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <h2 class="section-title">Reader Feedback</h2>
+  <p class="section-sub">I'd love to hear your thoughts!</p>
+  <div class="form-card" style="max-width:640px;">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your full name" />
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="your@email.com" />
+    </div>
+    <div class="form-group">
+      <label>Favorite Book Genre</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="Fiction" /> Fiction</label>
+        <label><input type="checkbox" value="Mystery" /> Mystery</label>
+        <label><input type="checkbox" value="Fantasy" /> Fantasy</label>
+        <label><input type="checkbox" value="Romance" /> Romance</label>
+        <label><input type="checkbox" value="Self-Help" /> Self-Help</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Rate This Website</label>
+      <div class="radio-group">
+        <label><input type="radio" name="rating" value="Excellent" /> Excellent</label>
+        <label><input type="radio" name="rating" value="Good" /> Good</label>
+        <label><input type="radio" name="rating" value="Fair" /> Fair</label>
+        <label><input type="radio" name="rating" value="Poor" /> Poor</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="comments">Comments</label>
+      <textarea id="comments" placeholder="Share your thoughts, suggestions, or favorite book quotes..."></textarea>
+    </div>
+    <button class="btn" onclick="submitFeedback()">Submit Feedback</button>
+    <div id="feedback-msg">✓ Thank you for your feedback! It means a lot. 🌿</div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Pages, Places &amp; Playlists &nbsp;·&nbsp; Made with ♥ and curiosity
+</footer>
+
+<script>
+function submitFeedback() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  if (!name || !email) {
+    alert('Please fill in your name and email before submitting.');
+    return;
+  }
+  const msg = document.getElementById('feedback-msg');
+  msg.style.display = 'block';
+  msg.textContent = `✓ Thanks, ${name}! Your feedback has been received. 🌿`;
+}
+</script>
+</body>
+</html>

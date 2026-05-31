@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pages, Places & Playlists — Places</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .destination-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(111,78,55,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .destination-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(111,78,55,0.15); }
+    .dest-img {
+      width: 100%; height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .dest-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .destination-card:hover .dest-img img { transform: scale(1.05); }
+    .dest-label {
+      position: absolute;
+      bottom: 10px; left: 12px;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+    }
+    .dest-body { padding: 1.5rem; }
+    .dest-body h3 { font-family: 'Playfair Display', serif; color: var(--brown); font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .dest-body p { color: var(--text-muted); font-size: 0.87rem; line-height: 1.65; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Pages, Places & Playlists</span>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="playlists.html">Playlists</a></li>
+    <li><a href="places.html" class="active">Places</a></li>
+    <li><a href="pages.html">Pages</a></li>
+    <li><a href="funzone.html">Fun Zone</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Wander &amp; Wonder</p>
+  <h1>Dream Travel<br/><em>Destinations</em></h1>
+  <div class="divider"></div>
+  <p>Travel allows us to discover new cultures, traditions, and experiences that shape who we are.</p>
+</div>
+
+<div class="section">
+  <h2 class="section-title">Places I Dream of Visiting</h2>
+  <p class="section-sub">Three destinations that have captured my imagination.</p>
+  <div class="card-grid">
+
+    <!-- KYOTO -->
+    <div class="destination-card">
+      <div class="dest-img">
+        <img
+          src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=640&q=80"
+          alt="Kinkaku-ji Golden Pavilion, Kyoto Japan"
+        />
+        <span class="dest-label">📍 Kyoto, Japan</span>
+      </div>
+      <div class="dest-body">
+        <h3>Kyoto, Japan</h3>
+        <p>Known for its beautiful temples, cherry blossoms, and rich cultural heritage that spans thousands of years.</p>
+      </div>
+    </div>
+
+    <!-- PARIS -->
+    <div class="destination-card">
+      <div class="dest-img">
+        <img
+          src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=640&q=80"
+          alt="Eiffel Tower, Paris France"
+        />
+        <span class="dest-label">📍 Paris, France</span>
+      </div>
+      <div class="dest-body">
+        <h3>Paris, France</h3>
+        <p>Famous for art, architecture, and the iconic Eiffel Tower — the city of light and romance.</p>
+      </div>
+    </div>
+
+    <!-- SEOUL -->
+    <div class="destination-card">
+      <div class="dest-img">
+        <img
+          src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=640&q=80"
+          alt="Seoul South Korea skyline"
+        />
+        <span class="dest-label">📍 Seoul, South Korea</span>
+      </div>
+      <div class="dest-body">
+        <h3>Seoul, South Korea</h3>
+        <p>A vibrant city that beautifully blends centuries of tradition with cutting-edge modern innovation.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <h2 class="section-title">Travel Tips</h2>
+  <p class="section-sub">Practical advice for every journey.</p>
+  <div class="card" style="max-width:520px;">
+    <ul class="styled">
+      <li>Plan your itinerary early to make the most of every moment.</li>
+      <li>Set a realistic travel budget and stick to it.</li>
+      <li>Respect local cultures, customs, and traditions.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Pages, Places &amp; Playlists &nbsp;·&nbsp; Made with ♥ and curiosity
+</footer>
+</body>
+</html>
